@@ -315,6 +315,7 @@ footer{color:#938b7c;opacity:1}.modal-card{background:#fffdf9;border:2px solid #
       </div>
       <span class="art-date" id="lbDate"></span>
     </div>
+    <a id="classroomLink" hidden href="images/nov-classroom.webp">查看这幅画的课堂随拍</a>
     <div class="lb-nav">
       <button onclick="step(-1)">← 上一幅</button>
       <button onclick="step(1)">下一幅 →</button>
@@ -389,6 +390,9 @@ const WORKS = [
   { title:'大花朵',         date:'2026-10-21', cat:'手工创作', img:'images/art09.jpg' },
   { title:'生气的我',       date:'2026-10-28', cat:'油画棒',   img:'images/art10.jpg' },
   { title:'小兔子的花园',   date:'2026-11-04', cat:'手工创作', img:'images/art11.webp' },
+  { title:'喜欢--身体的一部分', date:'2026-11-11', cat:'手工创作', img:'images/nov-body.webp' },
+  { title:'好奇--彩虹小镇', date:'2026-11-18', cat:'绘画', img:'images/nov-rainbow.webp', classroom:true },
+  { title:'漂亮的鸡冠花', date:'2026-11-25', cat:'绘画', img:'images/nov-celosia.webp' },
   { title:'梅花朵朵开', date:'2026-12-02', cat:'绘画', img:'images/plum-20261202.jpg' },
   { title:'会跳舞的青蛙', date:'2026-12-09', cat:'绘画', img:'images/frog-20261209.webp' },
 ];
@@ -451,6 +455,7 @@ function formatDate(d){
 /* 大图预览 */
 function openLb(i){
   lbIndex=i; const w=filtered[i];
+  document.getElementById('classroomLink').hidden = !w.classroom;
   document.getElementById('lbPic').innerHTML = w.img?`<img src="${w.img}" alt="${w.title}">`:w.svg;
   document.getElementById('lbTitle').textContent = w.title;
   const tag=document.getElementById('lbTag'); tag.textContent=w.cat; tag.style.background=CAT_COLORS[w.cat]||'#FF6B6B';
